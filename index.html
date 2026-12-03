@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4a">
+<link rel="manifest" href="manifest.json">
+<title>تحدي الصلاة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e4;--card:#fffdf6;--tx:#12332a;--mut:#6b7d72;--pri:#0f6b4a;--pri2:#e1efe7;--bd:#d9cfae;--gold:#b8892b}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1f19;--card:#112a22;--tx:#f0ead6;--mut:#9bb0a4;--pri:#2fb585;--pri2:#17382d;--bd:#2c4a3d;--gold:#e0b24a}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23b8892b' stroke-opacity='.18' stroke-width='1'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:16px}
+.bism{font-family:"Amiri","Traditional Arabic",serif;font-size:1.6rem;color:var(--gold);text-align:center;margin:4px 0 0}
+h1{font-family:"Amiri","Traditional Arabic",serif;font-size:1.7rem;margin:0 0 2px;text-align:center;color:var(--pri)}
+.sub{color:var(--mut);text-align:center;margin:0 0 14px;font-size:.9rem}
+.orn{height:2px;margin:6px auto 12px;max-width:220px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.dua{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:16px 14px;margin-bottom:14px;text-align:center;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold)}
+.dua .tt{font-size:.85rem;color:var(--gold);font-weight:700;margin-bottom:6px}
+.dua .tx{font-family:"Amiri","Traditional Arabic",serif;font-size:1.45rem;line-height:2;color:var(--tx)}
+.dua .src{font-size:.8rem;color:var(--mut);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px}
+h2{font-family:"Amiri","Traditional Arabic",serif;font-size:1.2rem;margin:0 0 10px;color:var(--pri)}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.prayers button{border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:10px 2px;font:inherit;font-size:.85rem;cursor:pointer}
+.prayers button.on{background:var(--pri);border-color:var(--gold);color:#fff;font-weight:700}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--pri2);border-radius:12px;padding:8px;text-align:center;font-size:.8rem}
+.stat b{display:block;font-size:1.3rem;color:var(--pri)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--gold)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:0}
+.row.me{background:var(--pri2);border-radius:10px;padding-inline:8px}
+.rk{width:30px;text-align:center;font-size:1.2rem}
+.nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.sc{text-align:end;font-size:.8rem;color:var(--mut)}
+.sc b{font-size:1.1rem;color:var(--tx)}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:10px;text-align:center}
+.go{width:100%;padding:12px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-bottom:8px}
+.go.alt{background:var(--pri2);color:var(--pri);border:1px solid var(--gold)}
+.note{color:var(--mut);font-size:.85rem;text-align:center;padding:8px}
+.code{font-size:1.6rem;letter-spacing:4px;font-weight:800;color:var(--gold);text-align:center;direction:ltr}
+.link{background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer;width:100%;padding:6px}
+.credit{text-align:center;color:var(--mut);font-size:.85rem;padding:14px 0 6px}
+.credit b{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <div class="bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="orn"></div>
+  <h1>🕌 تحدي الصلاة</h1>
+  <p class="sub">شجعوا بعض وحافظوا على صلاتكم</p>
+  <div class="dua" id="dua"></div>
+  <div id="app"><div class="note">جاري التحميل...</div></div>
+  <div class="credit">إنشاء بواسطة <b>يوسف أحمد سعيد</b></div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== الصق هنا إعدادات Firebase بتاعتك =====
+const firebaseConfig = {
+  apiKey: "AIzaSyAbKhZHeSRE_wl3CBO_ejTkb5ouywjjJYk",
+  authDomain: "pray-streak.firebaseapp.com",
+  projectId: "pray-streak",
+  appId: "1:604613165676:web:a6824c132b96c6e21c4e49"
+};
+// ============================================
+
+const P = ["الفجر","الظهر","العصر","المغرب","العشاء"];
+const app = document.getElementById("app");
+let auth, db, user = null, room = null, players = {}, tab = "week", unsub = null;
+
+function el(t, c, x){ const e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }
+function key(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function back(n){ const d=new Date(); d.setDate(d.getDate()-n); return key(d); }
+function cnt(s){ return s ? s.split("").filter(c=>c==="1").length : 0; }
+function weekTotal(days){ let t=0; for(let i=0;i<7;i++) t+=cnt(days[back(i)]); return t; }
+function allTotal(days){ let t=0; for(const k in days) t+=cnt(days[k]); return t; }
+function streak(days){ let i = cnt(days[back(0)])===5 ? 0 : 1, s=0; while(cnt(days[back(i)])===5){ s++; i++; } return s; }
+function makeCode(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c=""; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; }
+
+function msg(text){ app.textContent=""; app.appendChild(el("div","note",text)); }
+
+function viewLogin(){
+  app.textContent="";
+  const c = el("div","card");
+  c.appendChild(el("h2",null,"أهلًا بيك"));
+  const b = el("button","go","تسجيل الدخول بجوجل");
+  b.onclick = async () => {
+    const p = new GoogleAuthProvider();
+    try { await signInWithPopup(auth, p); }
+    catch(e){ if(e.code!=="auth/popup-closed-by-user") try{ await signInWithRedirect(auth,p);}catch(_){ alert("فشل تسجيل الدخول"); } }
+  };
+  c.appendChild(b); app.appendChild(c);
+}
+
+function viewRooms(){
+  app.textContent="";
+  const c = el("div","card");
+  c.appendChild(el("h2",null,"أهلًا " + (user.displayName||"")));
+  const inp = el("input"); inp.type="text"; inp.placeholder="اكتب كود الغرفة"; inp.maxLength=6;
+  inp.style.textTransform="uppercase"; inp.style.direction="ltr";
+  const join = el("button","go","دخول الغرفة");
+  join.onclick = async () => {
+    const code = inp.value.trim().toUpperCase(); if(code.length<6) return alert("الكود 6 حروف/أرقام");
+    try{
+      const s = await getDoc(doc(db,"rooms",code));
+      if(!s.exists()) return alert("الكود ده مش موجود");
+      enterRoom(code);
+    }catch(e){ alert("حصل خطأ. جرب تاني."); }
+  };
+  const mk = el("button","go alt","إنشاء غرفة جديدة");
+  mk.onclick = async () => {
+    try{
+      let code, tries=0;
+      do { code = makeCode(); tries++; } while((await getDoc(doc(db,"rooms",code))).exists() && tries<5);
+      await setDoc(doc(db,"rooms",code), { createdBy:user.uid, createdAt:Date.now() });
+      enterRoom(code);
+    }catch(e){ alert("مقدرناش نعمل الغرفة. جرب تاني."); }
+  };
+  c.appendChild(inp); c.appendChild(join); c.appendChild(mk);
+  const out = el("button","link","تسجيل الخروج"); out.onclick=()=>signOut(auth);
+  c.appendChild(out); app.appendChild(c);
+}
+
+function enterRoom(code){
+  room = code; localStorage.setItem("room", code);
+  if(unsub) unsub();
+  players = {};
+  unsub = onSnapshot(collection(db,"rooms",code,"members"), snap => {
+    const o={}; snap.forEach(d => o[d.id]=d.data()); players=o; viewRoom();
+  }, () => msg("حصل خطأ في تحميل الغرفة."));
+  viewRoom();
+}
+
+function viewRoom(){
+  if(!room) return;
+  app.textContent="";
+  const hd = el("div","card");
+  hd.appendChild(el("div","note","كود الغرفة (ابعته لصحابك)"));
+  hd.appendChild(el("div","code",room));
+  const sh = el("button","link","📤 مشاركة الكود");
+  sh.onclick = () => { const t="ادخل تحدي الصلاة بكود الغرفة: "+room; navigator.share ? navigator.share({text:t}).catch(()=>{}) : navigator.clipboard.writeText(t).then(()=>alert("تم النسخ")); };
+  hd.appendChild(sh); app.appendChild(hd);
+
+  const me = players[user.uid];
+  if(!me){
+    const c = el("div","card"); c.appendChild(el("h2",null,"اكتب اسمك"));
+    const inp = el("input"); inp.type="text"; inp.maxLength=20; inp.value=(user.displayName||"").split(" ")[0];
+    const b = el("button","go","ابدأ");
+    b.onclick = () => { const n=inp.value.trim(); if(n) setDoc(doc(db,"rooms",room,"members",user.uid),{name:n,days:{}}).catch(()=>alert("حصل خطأ في الحفظ")); };
+    c.appendChild(inp); c.appendChild(b); app.appendChild(c);
+  } else {
+    const days = me.days||{}, today=key(new Date());
+    const s = (days[today]||"00000").padEnd(5,"0");
+    const c = el("div","card"); c.appendChild(el("h2",null,"صلواتك النهاردة"));
+    const g = el("div","prayers");
+    P.forEach((p,i) => {
+      const bt = el("button", s[i]==="1"?"on":"", (s[i]==="1"?"✓ ":"")+p);
+      bt.onclick = () => {
+        const a=s.split(""); a[i]=a[i]==="1"?"0":"1";
+        const nd = Object.assign({},days); nd[today]=a.join("");
+        setDoc(doc(db,"rooms",room,"members",user.uid),{name:me.name,days:nd}).catch(()=>alert("حصل خطأ في الحفظ"));
+      };
+      g.appendChild(bt);
+    });
+    c.appendChild(g);
+    const st = el("div","stats");
+    [[cnt(s)+"/5","النهاردة"],[weekTotal(days),"الأسبوع"],[streak(days),"أيام كاملة ورا بعض"]].forEach(x=>{
+      const d=el("div","stat"); d.appendChild(el("b",null,String(x[0]))); d.appendChild(document.createTextNode(x[1])); st.appendChild(d);
+    });
+    c.appendChild(st); app.appendChild(c);
+  }
+
+  const bc = el("div","card"); bc.appendChild(el("h2",null,"🏆 الترتيب"));
+  const tb = el("div","tabs");
+  [["week","الأسبوع ده"],["all","الإجمالي"]].forEach(t=>{
+    const b=el("button",tab===t[0]?"on":"",t[1]); b.onclick=()=>{tab=t[0];viewRoom();}; tb.appendChild(b);
+  });
+  bc.appendChild(tb);
+  const list = Object.keys(players).map(id=>{
+    const p=players[id], d=p.days||{};
+    return {id, name:p.name||"—", score: tab==="week"?weekTotal(d):allTotal(d), streak:streak(d)};
+  }).sort((a,b)=>b.score-a.score||b.streak-a.streak);
+  const med=["🥇","🥈","🥉"];
+  list.forEach((p,i)=>{
+    const r=el("div","row"+(p.id===user.uid?" me":""));
+    r.appendChild(el("div","rk",med[i]||String(i+1)));
+    r.appendChild(el("div","nm",p.name));
+    const sc=el("div","sc"); sc.appendChild(el("b",null,String(p.score))); sc.appendChild(document.createTextNode(" صلاة"));
+    sc.appendChild(document.createElement("br")); sc.appendChild(document.createTextNode("🔥 "+p.streak+" يوم"));
+    r.appendChild(sc); bc.appendChild(r);
+  });
+  app.appendChild(bc);
+
+  const lv = el("button","link","🚪 خروج من الغرفة");
+  lv.onclick = () => { if(unsub) unsub(); unsub=null; room=null; localStorage.removeItem("room"); viewRooms(); };
+  app.appendChild(lv);
+}
+
+const DUAS = [
+ ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","سورة البقرة"],
+ ["رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","سورة طه"],
+ ["رَبِّ زِدْنِي عِلْمًا","سورة طه"],
+ ["رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ","سورة البقرة"],
+ ["رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ","سورة إبراهيم"],
+ ["رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا","سورة البقرة"],
+ ["رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","سورة الفرقان"],
+ ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ","سورة آل عمران"],
+ ["رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","سورة إبراهيم"],
+ ["رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ","سورة النمل"],
+ ["حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","سورة التوبة"],
+ ["لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","سورة الأنبياء"],
+ ["رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","سورة الأعراف"],
+ ["رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ","سورة القصص"],
+ ["رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا","سورة البقرة"],
+ ["رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ","سورة المؤمنون"],
+ ["رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ","سورة الفرقان"],
+ ["رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ","سورة المؤمنون"],
+ ["رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ","سورة المؤمنون"],
+ ["أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ","سورة الأنبياء"],
+ ["رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ","سورة البقرة"],
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","رواه مسلم"],
+ ["اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","رواه أبو داود"],
+ ["يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ","رواه الترمذي"],
+ ["اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","رواه الترمذي"],
+ ["اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي","رواه مسلم"],
+ ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ","رواه البخاري"],
+ ["اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنتَ خَيْرُ مَنْ زَكَّاهَا","رواه مسلم"],
+ ["اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي","رواه مسلم"],
+ ["اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا","رواه ابن ماجه"],
+ ["اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي وَإِسْرَافِي فِي أَمْرِي","متفق عليه"]
+];
+(function showDua(){
+  const n=new Date(), day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);
+  const d=DUAS[day%DUAS.length], box=document.getElementById("dua");
+  box.appendChild(el("div","tt","✨ دعاء اليوم"));
+  box.appendChild(el("div","tx",d[0]));
+  box.appendChild(el("div","src",d[1]));
+})();
+
+try{
+  if(firebaseConfig.apiKey==="PASTE_HERE") throw new Error("config");
+  const fb = initializeApp(firebaseConfig);
+  auth = getAuth(fb); db = getFirestore(fb);
+  onAuthStateChanged(auth, u => {
+    user = u;
+    if(!u){ if(unsub) unsub(); room=null; viewLogin(); return; }
+    const last = localStorage.getItem("room");
+    last ? enterRoom(last) : viewRooms();
+  });
+}catch(e){
+  msg(e.message==="config" ? "لازم تلصق إعدادات Firebase في الملف الأول." : "حصل خطأ في التشغيل.");
+}
+</script>
+</body>
+</html>
